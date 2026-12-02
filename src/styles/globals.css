@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #F7F5F1;
+  --color-charcoal: #111820;
+  --color-vibrant-orange: #FF5722;
+  --color-soft-orange: #FF8A50;
+  --color-warm-grey: #E9E5DE;
+  --color-pure-white: #FFFFFF;
+}
+
+/* Custom Neat & Professional Design System Utilities */
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #E9E5DE;
+    box-shadow: 0 2px 10px rgba(17, 24, 32, 0.03);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .glass-panel-hover {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+  }
+  
+  .glass-panel-hover:hover {
+    background: #FFFFFF;
+    border-color: #FF5722;
+    box-shadow: 0 12px 28px -4px rgba(17, 24, 32, 0.08), 0 4px 12px -2px rgba(255, 87, 34, 0.12);
+    transform: translateY(-4px) translateZ(0);
+  }
+
+  .glass-card-neon {
+    background: #FFFFFF;
+    border: 1px solid #E9E5DE;
+    box-shadow: 0 4px 20px 0 rgba(17, 24, 32, 0.05);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* Signature Professional Heading Gradients */
+  .text-gradient-cyan, .text-gradient-google {
+    background: linear-gradient(135deg, #111820 15%, #FF5722 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #FF5722 0%, #FF8A50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FF5722 0%, #FF8A50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .neon-border-cyan {
+    box-shadow: 0 0 12px rgba(255, 87, 34, 0.2);
+    border-color: #FF5722;
+  }
+
+  .neon-border-purple {
+    box-shadow: 0 0 12px rgba(255, 138, 80, 0.2);
+    border-color: #FF8A50;
+  }
+
+  .aurora-bg {
+    background: radial-gradient(circle at 50% 20%, rgba(255, 87, 34, 0.04) 0%, rgba(255, 138, 80, 0.02) 40%, transparent 70%);
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+}
+
+/* Professional Warm Ivory Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F5F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #E9E5DE;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF5722;
+}
+
+::selection {
+  background-color: #FF5722;
+  color: #FFFFFF;
+}

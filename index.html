@@ -1,58 +1,28 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#211521">
-  <meta name="description" content="ZARO is the independent development studio of Gopiprakan in Karur, India. Explore web, full-stack and applied AI projects.">
-  <title>ZARO Studio — Freelance web development</title>
-  <link rel="stylesheet" href="studio.css">
-  <script src="studio.js" defer></script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Official personal portfolio of Gopiprakan - AI & Data Science Student, AI Developer, Full Stack Developer." />
+  <meta name="keywords"
+    content="Gopiprakan, AI Developer, Data Science, Full Stack Developer, React Portfolio" />
+  <meta name="author" content="Gopiprakan" />
+  <meta property="og:title" content="Gopiprakan | Personal Portfolio" />
+  <meta property="og:description"
+    content="Explore portfolio, intelligent applications, full-stack web apps, and coding metrics by Gopiprakan." />
+  <meta property="og:type" content="website" />
+
+  <title>GOPIPRAKAN // Personal Portfolio</title>
+
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="header wrap">
-  <a class="wordmark" href="#main" aria-label="ZARO Studio home"><span class="mark" aria-hidden="true">✳</span>ZARO<span class="wordsub">STUDIO</span></a>
-  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">Studio</a></nav>
-  <a href="#contact" class="nav-contact">Start a project</a>
-</header>
-<main id="main">
-<section class="hero" aria-labelledby="hero-title">
- <div class="hero-inner wrap">
-  <div class="lead">
-   <p class="eyebrow availability"><i></i> Open for freelance projects</p>
-   <h1 id="hero-title">Websites<br>with a <em>pulse.</em></h1>
-   <p class="intro">I’m Gopiprakan, a freelance developer in Karur. I build expressive websites, full-stack apps and practical AI tools.</p>
-   <div class="actions"><a href="#work" class="primary">Explore my work</a><a class="quiet" href="#services">What I do</a></div>
-  </div>
-  <figure class="machine" aria-label="An animated copper signal sculpture floats above a studio synthesizer">
-    <div class="stage"><img class="base" src="assets/console.webp" alt="" width="900" height="820" fetchpriority="high"><img class="coil" src="assets/signal.webp" alt="" width="900" height="820"><span class="sweep"></span></div>
-    <figcaption><span class="eyebrow"><i class="bars"><b></b><b></b><b></b><b></b></i> Signal study <span class="sep">/</span> Copper coil</span><button id="motion" type="button" aria-pressed="false"><span id="play-icon" aria-hidden="true">Ⅱ</span><span id="motion-label">Pause motion</span></button></figcaption>
-  </figure>
- </div>
-</section>
-<section id="work" class="paper">
- <div class="wrap section">
-  <p class="eyebrow kicker"><span></span> Portfolio</p>
-  <div class="section-head"><h2>Selected <em>work.</em></h2><p>Self-initiated builds across web development and applied AI.</p></div>
-  <div class="projects">
-   <article><div class="art traffic" aria-hidden="true"><div class="map"></div><div class="crossroad"><i></i><i></i><i></i></div><span class="art-label">TRAFFIC / VISION</span></div><p class="type">Computer vision</p><h3>Emergency Grid</h3><p>A traffic dashboard that detects emergency vehicles and simulates signal priority across four approaches.</p><details><summary>Project details</summary><p>OpenCV reads each video feed. A custom YOLO model identifies vehicles, and a React dashboard displays lane counts and emergency detections.</p></details></article>
-   <article><div class="art streak" aria-hidden="true"><div class="dotfield"></div><strong>Commit<span>Streak</span></strong><span class="art-label">DEVELOPER TOOLS / WEB</span></div><p class="type">Web application</p><h3>CommitStreak</h3><p>A GitHub-connected web app for tracking commits and building a consistent coding habit.</p><a class="textlink" href="https://commitstreak-weld.vercel.app/" target="_blank" rel="noopener">Visit project</a></article>
-   <article><div class="art ops" aria-hidden="true"><div class="tickets"><b>DeskOps</b><small><i></i> New ticket</small><small><i></i> Triaged</small><small><i></i> Assigned</small></div><span class="art-label">OPERATIONS / SYSTEMS</span></div><p class="type">Full-stack development</p><h3>DeskOps</h3><p>A property maintenance ticketing project with authenticated requests, technician assignment and status history.</p><a class="textlink" href="https://github.com/gopiprakan/DeskOps" target="_blank" rel="noopener">View repository</a></article>
-  </div>
- </div>
-</section>
-<section id="services" class="wrap section services">
- <div><p class="eyebrow kicker"><span></span> Services</p><h2>What I <em>build.</em></h2></div>
- <div class="service-list">
-  <details open><summary>Websites & landing pages</summary><p>Responsive sites with a clear path from the first visit to an enquiry. Motion, layout and content work together on desktop and mobile.</p></details>
-  <details><summary>Full-stack applications</summary><p>React interfaces, Node.js APIs and database-backed workflows for products, dashboards and internal tools.</p></details>
-  <details><summary>AI prototypes</summary><p>Computer vision and data-driven prototypes that test an idea with real inputs and an interface you can use.</p></details>
- </div>
-</section>
-<section class="studio" id="studio"><div class="wrap bio"><div class="monogram" aria-hidden="true">g<span>p</span>.</div><div><p class="eyebrow kicker"><span></span> Inside the studio</p><h2>Hi, I’m <em>Gopiprakan.</em></h2><p>I’m an AI and Data Science student based in Karur, Tamil Nadu. ZARO is my independent studio, where I bring interface design, backend development and machine learning into the same project.</p><a class="textlink" href="https://github.com/gopiprakan" target="_blank" rel="noopener">Find me on GitHub</a></div></div></section>
-<section class="wrap section contact" id="contact"><p class="eyebrow kicker"><span></span> Project enquiries</p><h2>What are you <em>building?</em></h2><p>Tell me what you have in mind, who it’s for and when you’d like to launch.</p><a class="primary" href="https://www.linkedin.com/in/gopiprakan-s-98ab41292/" target="_blank" rel="noopener">Contact me on LinkedIn</a></section>
-</main>
-<footer class="wrap"><a class="wordmark" href="#main"><span class="mark" aria-hidden="true">✳</span>ZARO<span class="wordsub">STUDIO</span></a><span>Karur, Tamil Nadu, India</span><a href="#main">Back to top</a></footer>
+
+<body
+  class="bg-[#F7F5F1] text-[#111820] font-sans selection:bg-[#FF5722] selection:text-white overflow-x-hidden antialiased">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
+
 </html>
