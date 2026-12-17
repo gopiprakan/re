@@ -78,6 +78,12 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
     onSectionChange(id);
   };
 
+  const handleResume = () => {
+    audioController.playClick();
+    setMobileMenuOpen(false);
+    onOpenResumeModal();
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 gpu-accelerated ${
@@ -169,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
 
           {/* Download / View Resume Button */}
           <button
-            onClick={() => handleSectionChange('resume')}
+            onClick={handleResume}
             className={`hidden sm:flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold rounded-xl transition-all duration-200 shadow-sm ${
               activeSection === 'resume'
                 ? 'bg-[#E64A19] text-white border border-[#FF5722]'
@@ -229,9 +235,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
                 <span>Command Center (Ctrl+K)</span>
               </button>
               <button
-                onClick={() => {
-                  handleSectionChange('resume');
-                }}
+                onClick={handleResume}
                 className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#FF5722] hover:bg-[#E64A19] text-white font-bold rounded-xl text-sm shadow-sm"
               >
                 <Sparkles className="w-4 h-4" />

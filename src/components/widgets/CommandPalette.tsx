@@ -88,7 +88,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(({
                 <button
                   onClick={() => {
                     onClose();
-                    onSectionChange('resume');
+                    onOpenResumeModal();
                   }}
                   className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[#FF5722]/10 hover:border-[#FF5722]/30 border border-transparent text-xs text-left group transition-all"
                 >
