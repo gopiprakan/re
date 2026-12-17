@@ -1,36 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  Share2,
-  Github,
-  Linkedin,
-  Twitter,
-  Youtube,
-  Instagram,
-  Dribbble,
-  Briefcase,
-  Code2,
-  Cloud,
-  Facebook,
-  ExternalLink,
-  Users,
-  Activity
-} from 'lucide-react';
+import { Share2, Github, Linkedin, Instagram, ExternalLink } from 'lucide-react';
 import { SOCIAL_PLATFORMS_DATA } from '../../data/socialData';
 import { audioController } from '../../utils/AudioController';
 import { BrandLogoMap } from '../utils/BrandLogos';
 
 const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
-  Github,
-  Linkedin,
-  Twitter,
-  Youtube,
-  Instagram,
-  Dribbble,
-  Briefcase,
-  Code2,
-  Cloud,
-  Facebook
+  Github, Linkedin, Instagram
 };
 
 export const SocialDashboardSection: React.FC = React.memo(() => {
@@ -41,13 +17,13 @@ export const SocialDashboardSection: React.FC = React.memo(() => {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] text-xs font-mono">
             <Share2 className="w-3.5 h-3.5 text-[#FF5722]" />
-            <span>REAL-TIME SOCIAL HUB</span>
+            <span>SOCIAL HUB</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#111820]">
-            INTERACTIVE <span className="text-gradient-google">SOCIAL DASHBOARD</span>
+            SOCIAL <span className="text-gradient-google">PROFILES</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Digital footprint across developer platforms, social networks, and tech communities.
+            Find my work on GitHub or get in touch on LinkedIn.
           </p>
         </div>
 
@@ -91,11 +67,12 @@ export const SocialDashboardSection: React.FC = React.memo(() => {
                         <h3 className="font-display font-bold text-base text-[#111820] group-hover:text-[#FF5722] transition-colors">
                           {platform.name}
                         </h3>
-                        <span className="text-xs font-mono text-[#111820]/60">{platform.username}</span>
+                        <span className="text-xs font-mono break-all text-[#111820]/60">{platform.username}</span>
                       </div>
                     </div>
 
                     <a
+                      aria-label={platform.name}
                       href={platform.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -106,35 +83,7 @@ export const SocialDashboardSection: React.FC = React.memo(() => {
                     </a>
                   </div>
 
-                  {/* Followers & Telemetry */}
-                  <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F7F5F1] border border-[#E9E5DE] font-mono">
-                    <span className="text-xs text-[#111820]/70 flex items-center gap-1">
-                      <Users className="w-3.5 h-3.5 text-[#FF5722]" />
-                      Audience Reach
-                    </span>
-                    <span className="text-sm font-bold text-[#FF5722]">{platform.followers}</span>
-                  </div>
-
-                  {/* Recent Activity */}
-                  <div className="space-y-1.5 font-sans text-xs">
-                    <div className="flex items-center gap-1.5 text-[#FF5722] font-mono text-[11px] font-semibold">
-                      <Activity className="w-3.5 h-3.5 text-[#FF5722]" />
-                      <span>RECENT TELEMETRY</span>
-                    </div>
-                    <p className="text-[#111820]/75 line-clamp-2 leading-relaxed bg-[#F7F5F1] p-2.5 rounded-xl border border-[#E9E5DE]">
-                      {platform.recentActivity}
-                    </p>
-                  </div>
-
-                  {/* Stats Grid */}
-                  <div className="grid grid-cols-3 gap-1.5 pt-1 text-center font-mono">
-                    {platform.stats.map((st, i) => (
-                      <div key={i} className="p-2 rounded-xl bg-[#F7F5F1] border border-[#E9E5DE]">
-                        <span className="text-[9px] text-[#111820]/50 block truncate">{st.label}</span>
-                        <span className="text-xs font-bold text-[#111820]">{st.value}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-sm leading-relaxed text-[#111820]/75">{platform.description}</p>
                 </div>
 
                 {/* Open Profile Button */}
@@ -146,7 +95,7 @@ export const SocialDashboardSection: React.FC = React.memo(() => {
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F7F5F1] border border-[#E9E5DE] text-[#FF5722] font-mono text-xs font-semibold hover:bg-[#FF5722] hover:text-white transition-all shadow-sm"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  <span>Open Official {platform.name}</span>
+                  <span>Open {platform.name}</span>
                 </a>
               </motion.div>
             );

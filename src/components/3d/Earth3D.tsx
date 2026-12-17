@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { createRenderer } from './createRenderer';
 
 /**
  * PERFORMANCE OPTIMIZED 3D EARTH GLOBE
@@ -22,13 +23,8 @@ export const Earth3D: React.FC = React.memo(() => {
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.z = 3.2;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
-    } catch {
-      return;
-    }
+    const renderer = createRenderer();
+    if (!renderer) return;
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
@@ -200,7 +196,7 @@ export const Earth3D: React.FC = React.memo(() => {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full h-72 md:h-80 flex items-center justify-center relative select-none gpu-accelerated">
+    <div ref={containerRef} className="w-full h-72 md:h-80 [&:not(:has(canvas))]:hidden flex items-center justify-center relative select-none gpu-accelerated">
       <div className="absolute inset-0 bg-[#FF5722]/10 rounded-full filter blur-2xl -z-10 pointer-events-none animate-pulse-glow" />
     </div>
   );

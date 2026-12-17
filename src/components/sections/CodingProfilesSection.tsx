@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, ExternalLink, Star, Activity } from 'lucide-react';
+import { Code2, ExternalLink, Star } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
 import { audioController } from '../../utils/AudioController';
 import { BrandLogoMap } from '../utils/BrandLogos';
@@ -13,13 +13,13 @@ export const CodingProfilesSection: React.FC = React.memo(() => {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] text-xs font-mono">
             <Code2 className="w-3.5 h-3.5 text-[#FF5722]" />
-            <span>ALGORITHMIC TELEMETRY</span>
+            <span>DEVELOPER LINKS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#111820]">
             CODING <span className="text-gradient-google">PROFILES</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Competitive programming ratings, problem solving metrics, and activity heatmaps.
+            Browse my code, problem-solving practice and AI coursework.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export const CodingProfilesSection: React.FC = React.memo(() => {
                         <LogoComponent className="w-8 h-8 object-contain" />
                       ) : (
                         <img
-                          src={prof.avatar}
+                          src={PORTFOLIO_DATA.personal.profileImage}
                           alt={prof.name}
                           loading="lazy"
                           decoding="async"
@@ -65,6 +65,7 @@ export const CodingProfilesSection: React.FC = React.memo(() => {
                 </div>
 
                 <a
+                  aria-label={prof.name + ' profile'}
                   href={prof.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -75,25 +76,9 @@ export const CodingProfilesSection: React.FC = React.memo(() => {
                 </a>
               </div>
 
-              {/* Stats Counters Grid */}
-              <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#F7F5F1] border border-[#E9E5DE] text-center font-mono">
-                <div>
-                  <span className="text-[10px] text-[#111820]/50 block">RATING</span>
-                  <span className="text-sm font-bold text-[#FF5722]">{prof.rating}</span>
-                </div>
-                <div>
-                  <span className="text-[10px] text-[#111820]/50 block">SOLVED</span>
-                  <span className="text-sm font-bold text-[#FF5722]">{prof.problemsSolved}+</span>
-                </div>
-                <div>
-                  <span className="text-[10px] text-[#111820]/50 block">FOLLOWERS</span>
-                  <span className="text-sm font-bold text-[#FF8A50]">{prof.followers}</span>
-                </div>
-              </div>
-
               {/* Badges Tag List */}
               <div className="flex flex-wrap gap-1.5">
-                {prof.badges.slice(0, 3).map((b, i) => (
+                {prof.badges.map((b, i) => (
                   <span
                     key={i}
                     className="px-2.5 py-0.5 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-[10px] font-mono text-[#FF5722] font-semibold flex items-center gap-1"
@@ -104,30 +89,6 @@ export const CodingProfilesSection: React.FC = React.memo(() => {
                 ))}
               </div>
 
-              {/* 30-Day Contribution Heatmap Grid Visualizer */}
-              <div className="space-y-1.5 pt-2 border-t border-[#E9E5DE]">
-                <div className="flex items-center justify-between text-[10px] font-mono text-[#111820]/60">
-                  <span className="flex items-center gap-1">
-                    <Activity className="w-3 h-3 text-[#FF5722]" />
-                    30-Day Activity Heatmap
-                  </span>
-                  <span className="text-[#FF5722] font-bold">{prof.globalRank}</span>
-                </div>
-
-                <div className="grid grid-cols-10 gap-1.5">
-                  {prof.heatmap.slice(0, 30).map((count, i) => {
-                    const opacity = Math.min(1, Math.max(0.18, count / 40));
-                    return (
-                      <div
-                        key={i}
-                        title={`${count} contributions`}
-                        className="h-3 rounded-sm bg-[#FF5722] transition-all hover:scale-125"
-                        style={{ opacity }}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
             </motion.div>
           ))}
         </div>

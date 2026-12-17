@@ -151,7 +151,7 @@ export const App: React.FC = () => {
           />
 
           {/* Continuous Multi-Section Scrolling Container */}
-          <main className="relative w-full">
+          <main className="relative w-full overflow-x-clip">
             <HeroSection
               onOpenResumeModal={handleOpenResumeModal}
               onSectionChange={handleSectionChange}

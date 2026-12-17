@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Cpu, ArrowUp, Github, Linkedin, Twitter, Youtube, Activity } from 'lucide-react';
+import React from 'react';
+import { Cpu, ArrowUp, Github, Linkedin, Mail, FileText, Activity } from 'lucide-react';
+import { PORTFOLIO_DATA } from '../../data/portfolioData';
 import { audioController } from '../../utils/AudioController';
 
 interface FooterProps {
@@ -7,14 +8,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = React.memo(({ onSectionChange }) => {
-  const [visitorCount, setVisitorCount] = useState(142850);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setVisitorCount((prev) => prev + Math.floor(Math.random() * 2) + 1);
-    }, 12000);
-    return () => clearInterval(interval);
-  }, []);
+  const { personal } = PORTFOLIO_DATA;
 
   const handleBackToTop = () => {
     audioController.playClick();
@@ -39,11 +33,11 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onSectionChange }) =>
               </span>
             </div>
             <p className="text-sm text-[#111820]/70 max-w-md leading-relaxed">
-              AI & Data Science Student engineering intelligent AI architectures, robust full-stack software applications, and scalable web solutions.
+              {personal.title}
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] text-xs font-mono">
               <Activity className="w-3.5 h-3.5" />
-              <span>SYSTEM STATUS: 100% OPERATIONAL</span>
+              <span>OPEN TO FULL-STACK ROLES</span>
             </div>
           </div>
 
@@ -72,19 +66,20 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onSectionChange }) =>
           {/* Social Connections & Telemetry */}
           <div className="space-y-4">
             <h4 className="font-display font-semibold text-[#111820] text-sm tracking-wider uppercase">
-              Connect & Telemetry
+              Connect
             </h4>
             <div className="flex items-center gap-2.5">
               {[
-                { icon: Github, url: 'https://github.com' },
-                { icon: Linkedin, url: 'https://linkedin.com' },
-                { icon: Twitter, url: 'https://x.com' },
-                { icon: Youtube, url: 'https://youtube.com' },
+                { icon: Github, label: 'GitHub', url: personal.github },
+                { icon: Linkedin, label: 'LinkedIn', url: personal.linkedin },
+                { icon: Mail, label: 'Email', url: 'mailto:' + personal.email },
+                { icon: FileText, label: 'Open résumé', url: personal.resumeUrl },
               ].map((soc, i) => {
                 const IconComp = soc.icon;
                 return (
                   <a
                     key={i}
+                    aria-label={soc.label}
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -98,10 +93,10 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onSectionChange }) =>
 
             <div className="p-3 rounded-2xl bg-[#F7F5F1] border border-[#E9E5DE] space-y-1">
               <span className="text-[10px] font-mono text-[#111820]/50 block uppercase">
-                Cumulative Visitors
+                Location
               </span>
               <span className="text-sm font-mono font-bold text-[#FF5722]">
-                {visitorCount.toLocaleString()} HITS
+                {personal.location}
               </span>
             </div>
           </div>

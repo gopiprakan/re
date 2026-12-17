@@ -17,7 +17,7 @@ export const EducationSection: React.FC = React.memo(() => {
             HIGHER <span className="text-gradient-google">EDUCATION</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Artificial Intelligence & Data Science degree at {PORTFOLIO_DATA.education[0].institution}.
+            {PORTFOLIO_DATA.education[0].location} · Expected graduation in 2027
           </p>
         </div>
 

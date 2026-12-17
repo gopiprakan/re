@@ -9,9 +9,7 @@ interface ProjectsSectionProps {
 }
 
 const studioWork = [
-  { title: 'Emergency Grid', category: 'AI & ML', description: 'A four-way traffic dashboard built with OpenCV, YOLO and React. It detects emergency vehicles and simulates signal priority.', url: '' },
   { title: 'CommitStreak', category: 'Full-Stack', description: 'A GitHub-connected web app for tracking commits and building a consistent coding habit.', url: 'https://commitstreak-weld.vercel.app/' },
-  { title: 'DeskOps', category: 'Full-Stack', description: 'A property maintenance ticketing project with authenticated requests, technician assignment and status history.', url: 'https://github.com/gopiprakan/DeskOps' }
 ];
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = React.memo(({ onSelectProject }) => {
@@ -28,6 +26,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = React.memo(({ onS
       const matchSearch =
         p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.fullDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.techStack.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchCat && matchSearch;
     });
@@ -51,7 +50,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = React.memo(({ onS
             FEATURED <span className="text-gradient-google">PROJECTS</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Production-ready AI architectures, interactive web platforms, and automated software solutions.
+            Explore the projects I built for placement practice, traffic management and service teams.
           </p>
         </div>
 
@@ -103,7 +102,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = React.memo(({ onS
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: (idx % 2) * 0.1 }}
               whileHover={{ y: -6 }}
               className="bg-white rounded-3xl border border-[#E9E5DE] shadow-card hover:shadow-card-hover overflow-hidden flex flex-col group relative transition-all duration-300"
             >
@@ -137,7 +136,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = React.memo(({ onS
                 >
                   <span className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5722] hover:bg-[#E64A19] text-white font-bold text-xs shadow-sm">
                     <Eye className="w-4 h-4" />
-                    <span>View Case Study & Specs</span>
+                    <span>View case study</span>
                   </span>
                 </button>
               </div>
@@ -148,7 +147,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = React.memo(({ onS
                   <h3 className="text-xl font-display font-bold text-[#111820] group-hover:text-[#FF5722] transition-colors">
                     {proj.title}
                   </h3>
-                  <p className="text-xs text-[#111820]/75 leading-relaxed font-sans line-clamp-2">
+                  <p className="text-sm text-[#111820]/80 leading-relaxed font-sans">
                     {proj.shortDescription}
                   </p>
                 </div>
@@ -174,38 +173,40 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = React.memo(({ onS
                     }}
                     className="text-xs font-mono text-[#FF5722] hover:text-[#FF8A50] font-semibold flex items-center gap-1 transition-colors"
                   >
-                    <span>Full Case Study</span>
+                    <span>Case study</span>
                     <Sparkles className="w-3.5 h-3.5 text-[#FF8A50]" />
                   </button>
 
                   <div className="flex items-center gap-2">
-                    <a
+                    {proj.githubUrl && <a
+                      aria-label={'View code for '+proj.title}
                       href={proj.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-2 rounded-xl bg-[#F7F5F1] border border-[#E9E5DE] text-[#111820]/70 hover:text-[#FF5722] hover:border-[#FF5722]/40 transition-all shadow-sm"
                     >
                       <Github className="w-4 h-4" />
-                    </a>
-                    <a
+                    </a>}
+                    {proj.liveUrl && <a
+                      aria-label={'Open live site for '+proj.title}
                       href={proj.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] hover:bg-[#FF5722]/20 transition-all shadow-sm"
+                      className="flex items-center gap-1 p-2 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] hover:bg-[#FF5722]/20 transition-all shadow-sm"
                     >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
+                      <span className="text-xs font-bold">Live</span> <ExternalLink className="w-4 h-4" />
+                    </a>}
                   </div>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
-        {studioMatches.length > 0 && <aside className="studio-work">
-          <h3>More from ZARO Studio</h3>
+        {studioMatches.length > 0 && <aside className="studio-work mt-8 p-6 bg-white border border-[#E9E5DE] rounded-2xl">
+          <h3 className="font-bold mb-3">More projects</h3>
           <ul>{studioMatches.map(work =>
             <li key={work.title}>
-              {work.url ? <a href={work.url}>{work.title}</a> : <strong>{work.title}</strong>}
+              {work.url ? <a className="font-semibold hover:underline text-[#BB401B]" href={work.url}>{work.title}</a> : <strong>{work.title}</strong>}
               <p>{work.description}</p>
             </li>
           )}</ul>

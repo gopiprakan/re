@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { profileAnswer } from '../../utils/profileAnswer';
 import { Bot, X, Send, Cpu } from 'lucide-react';
 import { audioController } from '../../utils/AudioController';
 
@@ -17,7 +17,7 @@ export const AIChatAssistant: React.FC = React.memo(() => {
     {
       id: '1',
       sender: 'ai',
-      text: "Hello! I am GOPI-AI, Gopiprakan's portfolio assistant. Ask me about Gopiprakan's AI projects, Data Science background, or full-stack web applications!",
+      text: "Ask me about Gopiprakan’s projects, skills, internships or education.",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -50,21 +50,7 @@ export const AIChatAssistant: React.FC = React.memo(() => {
 
     // AI logic response simulation
     setTimeout(() => {
-      const { personal, education, projects, achievements, skills } = PORTFOLIO_DATA;
-      let aiReply = personal.bio;
-      const q = textToSend.toLowerCase();
-      if (/skill|tech|stack/.test(q)) {
-        aiReply = skills.map(group => group.category + ': ' + group.skills.map(skill => skill.name).join(', ')).join('\n');
-      } else if (/education|degree|cgpa|college/.test(q)) {
-        const record = education[0];
-        aiReply = [record.degree, record.institution, record.duration, 'CGPA ' + record.cgpa].join(' · ');
-      } else if (/project|chat|build/.test(q)) {
-        aiReply = projects.map(project => project.title + ' — ' + project.shortDescription).join('\n');
-      } else if (/contact|hire|email|phone/.test(q)) {
-        aiReply = [personal.email, personal.phone, personal.location].join(' · ');
-      } else if (/achievement|hackathon|sih|award/.test(q)) {
-        aiReply = achievements.map(achievement => achievement.title).join(' · ');
-      }
+      const aiReply = profileAnswer(textToSend);
 
       const aiMsg: Message = {
         id: (Date.now() + 1).toString(),
@@ -82,6 +68,7 @@ export const AIChatAssistant: React.FC = React.memo(() => {
     <>
       {/* Floating Trigger Button */}
       <motion.button
+        aria-label="Toggle portfolio assistant"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => {
@@ -101,7 +88,7 @@ export const AIChatAssistant: React.FC = React.memo(() => {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed bottom-24 right-4 sm:right-8 z-40 w-80 sm:w-96 bg-white border border-[#E9E5DE] rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[480px] gpu-accelerated text-[#111820]"
+            className="fixed bottom-24 right-4 sm:right-8 z-40 w-[calc(100vw-2rem)] sm:w-96 max-h-[75dvh] bg-white border border-[#E9E5DE] rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[480px] gpu-accelerated text-[#111820]"
           >
             {/* Header */}
             <div className="p-3.5 bg-[#F7F5F1] border-b border-[#E9E5DE] flex items-center justify-between">
@@ -116,7 +103,7 @@ export const AIChatAssistant: React.FC = React.memo(() => {
                   <span className="text-[10px] font-mono text-[#FF5722]">● ONLINE // KNOWLEDGE BASE</span>
                 </div>
               </div>
-              <button
+              <button aria-label="Close assistant"
                 onClick={() => setIsOpen(false)}
                 className="p-1 rounded-lg hover:bg-white text-[#111820]/60 hover:text-[#FF5722]"
               >
@@ -125,7 +112,7 @@ export const AIChatAssistant: React.FC = React.memo(() => {
             </div>
 
             {/* Chat Log */}
-            <div className="flex-1 p-3.5 overflow-y-auto space-y-3 font-sans text-xs">
+            <div data-lenis-prevent className="flex-1 p-3.5 overflow-y-auto space-y-3 font-sans text-xs">
               {messages.map((m) => (
                 <div
                   key={m.id}
@@ -143,7 +130,7 @@ export const AIChatAssistant: React.FC = React.memo(() => {
                         : 'bg-[#F7F5F1] border border-[#E9E5DE] text-[#111820] rounded-tl-none'
                     }`}
                   >
-                    <p>{m.text}</p>
+                    <p className="whitespace-pre-line break-words">{m.text}</p>
                     <span className="text-[9px] font-mono opacity-60 block text-right mt-1">
                       {m.timestamp}
                     </span>

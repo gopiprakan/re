@@ -14,7 +14,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
 
   if (!project) return null;
 
-  const currentHeroImg = selectedImg || project.image;
+  const currentHeroImg = selectedImg && project.screenshots.includes(selectedImg) ? selectedImg : project.image;
 
   return (
     <AnimatePresence>
@@ -23,7 +23,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-5xl bg-white border border-[#E9E5DE] rounded-3xl shadow-2xl overflow-hidden text-[#111820] my-auto gpu-accelerated"
+          data-lenis-prevent role="dialog" aria-label={project.title} className="relative w-full max-w-5xl bg-white border border-[#E9E5DE] rounded-3xl shadow-2xl max-h-[88dvh] overflow-y-auto text-[#111820] my-auto gpu-accelerated"
         >
           {/* Close Button */}
           <button
@@ -38,7 +38,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
           </button>
 
           {/* Project Screenshot Hero & Gallery */}
-          <div className="relative h-64 sm:h-80 md:h-96 w-full bg-[#F7F5F1] overflow-hidden group">
+          <div className="relative h-48 sm:h-72 md:h-80 w-full bg-[#F7F5F1] overflow-hidden group">
             <img
               src={currentHeroImg}
               alt={project.title}
@@ -51,7 +51,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
             <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
 
             {/* Thumbnail Gallery Overlay */}
-            <div className="absolute bottom-4 left-6 right-6 flex items-center gap-3 overflow-x-auto pb-1">
+            {project.screenshots.length > 1 && <div className="absolute bottom-4 left-6 right-6 flex items-center gap-3 overflow-x-auto pb-1">
               {project.screenshots.map((s, idx) => (
                 <button
                   key={idx}
@@ -63,11 +63,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
                   <img src={s} alt="screenshot" loading="lazy" decoding="async" width={64} height={48} className="w-full h-full object-cover" />
                 </button>
               ))}
-            </div>
+            </div>}
           </div>
 
           {/* Body Content */}
-          <div className="p-6 md:p-8 space-y-8 max-h-[60vh] overflow-y-auto font-sans">
+          <div className="p-5 md:p-8 space-y-6 font-sans">
             {/* Title & CTAs */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E9E5DE] pb-6">
               <div>
@@ -78,8 +78,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
                   {project.title}
                 </h2>
               </div>
-              <div className="flex items-center gap-3">
-                <a
+              <div className="flex items-center flex-wrap gap-3">
+                {project.githubUrl && <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -87,8 +87,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub Repository</span>
-                </a>
-                <a
+                </a>}
+                {project.liveUrl && <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -96,9 +96,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Launch Live App</span>
-                </a>
+                </a>}
               </div>
             </div>
+
+            <p className="text-sm leading-relaxed">{project.fullDescription}</p>
 
             {/* Problem & Solution Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -113,7 +115,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = React.memo(({ project, 
               <div className="p-5 rounded-2xl bg-[#F7F5F1] border border-[#FF8A50]/30 space-y-2">
                 <div className="flex items-center gap-2 text-[#FF5722] font-mono text-xs font-semibold">
                   <Lightbulb className="w-4 h-4" />
-                  <span>ENGINEERED SOLUTION</span>
+                  <span>SOLUTION</span>
                 </div>
                 <p className="text-xs text-[#111820]/80 leading-relaxed">{project.solution}</p>
               </div>

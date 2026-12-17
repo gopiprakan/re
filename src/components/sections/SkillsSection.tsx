@@ -77,13 +77,13 @@ export const SkillsSection: React.FC = React.memo(() => {
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] text-xs font-mono">
             <Cpu className="w-3.5 h-3.5" />
-            <span>TECHNICAL MATRIX</span>
+            <span>MY TOOLKIT</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#111820]">
-            SKILLS & <span className="text-gradient-google">MASTERY</span>
+            SKILLS & <span className="text-gradient-google">TOOLS</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Engineered proficiency across intelligent systems, full-stack web applications, and scalable architectures.
+            Select a category to see how I use each technology in my projects.
           </p>
         </div>
 
@@ -145,25 +145,11 @@ export const SkillsSection: React.FC = React.memo(() => {
                             <h4 className="font-display font-bold text-sm text-[#111820]">
                               {sk.name}
                             </h4>
-                            <span className="text-[10px] font-mono text-[#111820]/60">
+                            <span className="text-xs font-sans text-[#111820]/75">
                               {sk.description}
                             </span>
                           </div>
                         </div>
-                        <span className="text-xs font-mono font-bold text-[#FF5722]">
-                          {sk.level}%
-                        </span>
-                      </div>
-
-                      {/* Progress Bar */}
-                      <div className="w-full h-1.5 bg-[#F7F5F1] rounded-full overflow-hidden border border-[#E9E5DE] p-0.5">
-                        <motion.div
-                          className="h-full bg-gradient-to-r from-[#FF5722] to-[#FF8A50] rounded-full"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${sk.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, delay: 0.2 }}
-                        />
                       </div>
                     </motion.div>
                   );

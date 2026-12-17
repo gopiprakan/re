@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Mail, MapPin, Phone, CheckCircle, Sparkles, AlertCircle } from 'lucide-react';
+import { Send, Mail, MapPin, Phone } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
 import { Earth3D } from '../3d/Earth3D';
-import { audioController } from '../../utils/AudioController';
 
 export const ContactSection: React.FC = React.memo(() => {
   const [formData, setFormData] = useState({
@@ -30,13 +29,13 @@ export const ContactSection: React.FC = React.memo(() => {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] text-xs font-mono">
             <Mail className="w-3.5 h-3.5 text-[#FF5722]" />
-            <span>GLOBAL COMMUNICATION</span>
+            <span>CONTACT</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#111820]">
-            INITIATE <span className="text-gradient-google">TRANSMISSION</span>
+            GET IN <span className="text-gradient-google">TOUCH</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Available for executive consulting, system architecture design, and strategic technical advisory.
+            I’m open to full-stack roles, internships and freelance web projects.
           </p>
         </div>
 
@@ -59,7 +58,7 @@ export const ContactSection: React.FC = React.memo(() => {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[#111820]/50 block text-[10px]">CURRENT NODE</span>
+                    <span className="text-[#111820]/50 block text-[10px]">BASED IN</span>
                     <span className="text-[#111820] font-bold">{PORTFOLIO_DATA.personal.location}</span>
                   </div>
                 </div>
@@ -69,8 +68,8 @@ export const ContactSection: React.FC = React.memo(() => {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[#111820]/50 block text-[10px]">DIRECT TRANSMISSION EMAIL</span>
-                    <a href={`mailto:${PORTFOLIO_DATA.personal.email}`} className="text-[#FF5722] font-bold hover:underline">
+                    <span className="text-[#111820]/50 block text-[10px]">EMAIL</span>
+                    <a href={`mailto:${PORTFOLIO_DATA.personal.email}`} className="break-all text-[#FF5722] font-bold hover:underline">
                       {PORTFOLIO_DATA.personal.email}
                     </a>
                   </div>
@@ -81,8 +80,8 @@ export const ContactSection: React.FC = React.memo(() => {
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[#111820]/50 block text-[10px]">SECURE VOICE / SMS</span>
-                    <span className="text-[#111820] font-bold">{PORTFOLIO_DATA.personal.phone}</span>
+                    <span className="text-[#111820]/50 block text-[10px]">PHONE</span>
+                    <a href={`tel:${PORTFOLIO_DATA.personal.phone.replace(/\s/g, '')}`} className="text-[#111820] font-bold hover:underline">{PORTFOLIO_DATA.personal.phone}</a>
                   </div>
                 </div>
               </div>
@@ -109,7 +108,7 @@ export const ContactSection: React.FC = React.memo(() => {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Gopiprakan S"
+                    placeholder="Your name"
                     className="w-full px-4 py-3 bg-[#F7F5F1] border border-[#E9E5DE] rounded-xl text-[#111820] placeholder:text-[#111820]/40 focus:outline-none focus:border-[#FF5722] focus:bg-white transition-colors font-sans text-sm"
                   />
                 </div>
@@ -121,31 +120,31 @@ export const ContactSection: React.FC = React.memo(() => {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="gopiprakan2006@gmail.com"
+                    placeholder="you@example.com"
                     className="w-full px-4 py-3 bg-[#F7F5F1] border border-[#E9E5DE] rounded-xl text-[#111820] placeholder:text-[#111820]/40 focus:outline-none focus:border-[#FF5722] focus:bg-white transition-colors font-sans text-sm"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5 font-mono text-xs">
-                <label htmlFor="enquiry-subject" className="text-[#111820]/70 font-semibold">SUBJECT / PROJECT NATURE</label>
+                <label htmlFor="enquiry-subject" className="text-[#111820]/70 font-semibold">SUBJECT</label>
                 <input id="enquiry-subject"
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="System Architecture Consulting / Project Collaboration"
+                  placeholder="Internship or project enquiry"
                   className="w-full px-4 py-3 bg-[#F7F5F1] border border-[#E9E5DE] rounded-xl text-[#111820] placeholder:text-[#111820]/40 focus:outline-none focus:border-[#FF5722] focus:bg-white transition-colors font-sans text-sm"
                 />
               </div>
 
               <div className="space-y-1.5 font-mono text-xs">
-                <label htmlFor="enquiry-message" className="text-[#111820]/70 font-semibold">MESSAGE & TRANSMISSION DETAILS *</label>
+                <label htmlFor="enquiry-message" className="text-[#111820]/70 font-semibold">MESSAGE *</label>
                 <textarea id="enquiry-message"
                   required
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Provide brief details regarding scope, timeline, or requirements..."
+                  placeholder="Tell me about the role or project…"
                   className="w-full px-4 py-3 bg-[#F7F5F1] border border-[#E9E5DE] rounded-xl text-[#111820] placeholder:text-[#111820]/40 focus:outline-none focus:border-[#FF5722] focus:bg-white transition-colors font-sans text-sm resize-none"
                 />
               </div>

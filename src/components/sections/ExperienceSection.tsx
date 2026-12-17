@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
 
 export const ExperienceSection: React.FC = React.memo(() => {
@@ -17,7 +17,7 @@ export const ExperienceSection: React.FC = React.memo(() => {
             WORK <span className="text-gradient-google">EXPERIENCE</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Leadership roles, architectural contributions, and high-impact engineering milestones.
+            My internships at LogicVeda and Frontline Technologies, alongside freelance work through ZARO.
           </p>
         </div>
 
@@ -54,15 +54,11 @@ export const ExperienceSection: React.FC = React.memo(() => {
                       <Calendar className="w-3.5 h-3.5 text-[#FF5722]" />
                       {exp.period}
                     </span>
-                    <span className="flex items-center gap-1 text-[#111820]/50 mt-0.5">
-                      <MapPin className="w-3.5 h-3.5" />
-                      {exp.location}
-                    </span>
                   </div>
                 </div>
 
                 {/* Highlights List */}
-                <ul className="space-y-2 text-xs text-[#111820]/75 font-sans">
+                <ul className="space-y-2 text-sm text-[#111820]/80 font-sans">
                   {exp.description.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#FF5722] shrink-0 mt-0.5" />

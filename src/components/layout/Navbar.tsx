@@ -86,13 +86,13 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
           : 'py-4 bg-[#F7F5F1]/80 backdrop-blur-md border-b border-[#E9E5DE]/40'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-[96rem] mx-auto px-3 sm:px-6 lg:px-5 flex items-center gap-2 justify-between">
         {/* Brand Logo */}
         <button
           onClick={() => handleSectionChange('home')}
-          className="flex items-center gap-3 group focus:outline-none"
+          className="flex items-center gap-2 sm:gap-3 group focus:outline-none"
         >
-          <div className="p-2 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] group-hover:scale-105 transition-all duration-300">
+          <div className="hidden min-[365px]:block p-2 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/30 text-[#FF5722] group-hover:scale-105 transition-all duration-300">
             <Cpu className="w-5 h-5" />
           </div>
           <span className="font-display font-bold text-lg md:text-xl tracking-tight text-[#111820]">
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
         </button>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-1 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#E9E5DE] shadow-sm">
+        <nav className="hidden xl:flex items-center gap-0.5 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-[#E9E5DE] shadow-sm">
           {NAV_SECTIONS.map((sec) => {
             const isActive = activeSection === sec.id;
             return (
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
                 key={sec.id}
                 onClick={() => handleSectionChange(sec.id)}
                 onMouseEnter={() => audioController.playHover()}
-                className={`relative px-3 py-1 text-xs font-medium tracking-wide transition-all duration-200 rounded-full ${
+                className={`relative whitespace-nowrap px-1.5 2xl:px-2.5 py-1 text-xs font-medium transition-all duration-200 rounded-full ${
                   isActive
                     ? 'text-[#FF5722] font-semibold'
                     : 'text-[#111820]/70 hover:text-[#111820]'
@@ -140,8 +140,8 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
             className="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs font-mono bg-white border border-[#E9E5DE] text-[#111820] rounded-xl hover:border-[#FF5722] hover:text-[#FF5722] transition-all duration-200 shadow-sm"
           >
             <Search className="w-3.5 h-3.5 text-[#FF5722]" />
-            <span>Search</span>
-            <kbd className="px-1.5 py-0.5 bg-[#F7F5F1] text-[10px] text-[#FF5722] font-semibold rounded border border-[#E9E5DE]">
+            <span className="xl:hidden 2xl:inline">Search</span>
+            <kbd className="xl:hidden 2xl:block px-1.5 py-0.5 bg-[#F7F5F1] text-[10px] text-[#FF5722] font-semibold rounded border border-[#E9E5DE]">
               Ctrl+K
             </kbd>
           </button>
@@ -199,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="xl:hidden bg-white/98 backdrop-blur-2xl border-b border-[#E9E5DE] px-6 py-6 shadow-2xl"
+            data-lenis-prevent className="xl:hidden max-h-[80dvh] overflow-y-auto bg-white backdrop-blur-2xl border-b border-[#E9E5DE] px-6 py-6 shadow-2xl"
           >
             <div className="grid grid-cols-2 gap-2.5 mb-6">
               {NAV_SECTIONS.map((sec) => (

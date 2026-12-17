@@ -22,7 +22,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = React.mem
             KEY <span className="text-gradient-google">ACHIEVEMENTS</span>
           </h2>
           <p className="text-sm font-mono text-[#111820]/70">
-            Global hackathon championships, competition awards, and research recognitions.
+            From my college hackathon shortlist to a national project showcase in New Delhi.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = React.mem
                   </p>
                 </div>
 
-                <p className="text-xs text-[#111820]/75 leading-relaxed font-sans line-clamp-3">
+                <p className="text-sm text-[#111820]/80 leading-relaxed font-sans">
                   {ach.description}
                 </p>
               </div>
@@ -74,7 +74,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = React.mem
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F7F5F1] border border-[#E9E5DE] text-[#FF5722] font-mono text-xs font-semibold hover:bg-[#FF5722] hover:text-white transition-all shadow-sm"
               >
                 <Eye className="w-4 h-4" />
-                <span>View Full Award & Certificate</span>
+                <span>View details</span>
               </button>
             </motion.div>
           ))}
